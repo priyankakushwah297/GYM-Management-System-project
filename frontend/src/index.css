@@ -436,14 +436,31 @@ select.kfc-field__control {
 .kfc-intro-backdrop {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(240, 74, 22, 0.16) 0%, rgba(8, 8, 8, 0.98) 55%),
-    var(--kfc-jet);
+  background-color: #080808;
   opacity: 1;
-  transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.kfc-intro-layer--fading .kfc-intro-backdrop {
+.kfc-intro-layer--dock .kfc-intro-backdrop {
+  opacity: 0;
+}
+
+.kfc-intro-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(220px, 34vw, 380px);
+  height: clamp(220px, 34vw, 380px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 74, 22, 0.24) 0%, rgba(240, 74, 22, 0) 68%);
+  opacity: 1;
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.kfc-intro-layer--top-center .kfc-intro-halo,
+.kfc-intro-layer--dock .kfc-intro-halo {
   opacity: 0;
 }
 
@@ -452,18 +469,25 @@ select.kfc-field__control {
   left: 0;
   top: 0;
   width: auto;
-  max-width: 72vw;
+  max-width: 78vw;
   object-fit: contain;
   transform-origin: center center;
   will-change: transform, opacity, filter;
-  filter: drop-shadow(0 12px 32px rgba(240, 74, 22, 0.28));
+  filter: drop-shadow(0 8px 28px rgba(240, 74, 22, 0.22));
   transition:
-    transform 0.94s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.85s ease;
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.6s ease;
+}
+
+.kfc-intro-logo--dock {
+  transition:
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.5s ease;
+  filter: drop-shadow(0 2px 10px rgba(255, 255, 255, 0.08));
 }
 
 .kfc-intro-logo--center {
-  animation: kfcLogoCenterReveal 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: kfcLogoCenterReveal 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes kfcLogoCenterReveal {
@@ -473,7 +497,7 @@ select.kfc-field__control {
   }
   100% {
     opacity: 1;
-    filter: drop-shadow(0 14px 36px rgba(240, 74, 22, 0.32));
+    filter: drop-shadow(0 12px 34px rgba(240, 74, 22, 0.3));
   }
 }
 
@@ -2918,125 +2942,37 @@ select.kfc-field__control {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .kfc-hero {
-    min-height: 0;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    text-align: center;
-    padding-top: calc(68px + 1.5rem);
-    padding-bottom: 2.25rem;
-  }
-
-  .kfc-hero .kfc-hero__content,
-  .kfc-hero .kfc-hero__main {
-    display: contents;
-  }
-
-  .kfc-hero .kfc-hero__headline {
-    order: 1;
-    max-width: 100%;
-    padding-inline: 1.25rem;
-    font-size: clamp(2.45rem, 10.5vw, 3.6rem);
-    line-height: 0.94;
-    color: var(--kfc-white);
-  }
-
-  .kfc-hero .kfc-hero__headline span {
-    background: none;
-    -webkit-background-clip: initial;
-    background-clip: initial;
-    color: var(--kfc-white);
-  }
-
-  .kfc-hero .kfc-hero__supporting {
-    order: 2;
-    width: calc(100% - 2rem);
-    max-width: 34ch;
-    margin: 0.85rem auto 1.15rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-    font-family: var(--kfc-font-sans);
-    font-size: clamp(0.98rem, 4.2vw, 1.22rem);
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    text-transform: none;
-    line-height: 1.45;
-    color: var(--kfc-orange);
-  }
-
-  .kfc-hero .kfc-hero__media,
-  .kfc-hero .kfc-hero__media--training,
-  .kfc-hero .kfc-hero__media--coaches {
-    order: 3;
-    position: relative;
-    inset: auto;
-    left: auto;
-    right: auto;
-    top: auto;
-    bottom: auto;
+  .kfc-hero__media--training,
+  .kfc-hero__media--coaches {
     width: 100%;
-    aspect-ratio: 16 / 9;
-    border-bottom: 3px solid var(--kfc-orange);
-    overflow: hidden;
+    top: 68px;
   }
 
-  .kfc-hero .kfc-hero__media--coaches {
-    aspect-ratio: 2 / 1;
+  .kfc-hero__img--coaches {
+    object-position: 62% top;
   }
 
-  .kfc-hero .kfc-hero__img,
-  .kfc-hero .kfc-hero__img--home,
-  .kfc-hero .kfc-hero__img--membership,
-  .kfc-hero .kfc-hero__img--contact {
-    object-position: center center;
-    filter: contrast(1.06) brightness(1.02) saturate(1.05);
+  .kfc-hero__overlay--training,
+  .kfc-hero__overlay--coaches {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 8, 8, 0.42) 0%,
+      rgba(8, 8, 8, 0.78) 52%,
+      rgba(8, 8, 8, 0.98) 100%
+    );
   }
 
-  .kfc-hero .kfc-hero__img--training,
-  .kfc-hero .kfc-hero__img--coaches {
-    object-position: center 15%;
-    filter: contrast(1.06) brightness(1.02) saturate(1.05);
+  .kfc-hero__overlay--home {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 8, 8, 0.34) 0%,
+      rgba(8, 8, 8, 0.56) 48%,
+      rgba(8, 8, 8, 0.84) 100%
+    );
   }
 
-  .kfc-hero .kfc-hero__overlay,
-  .kfc-hero .kfc-hero__overlay--home,
-  .kfc-hero .kfc-hero__overlay--training,
-  .kfc-hero .kfc-hero__overlay--coaches,
-  .kfc-hero .kfc-hero__glow {
-    display: none;
-  }
-
-  .kfc-hero .kfc-hero__tag {
-    order: 4;
-    margin: 1.45rem auto 0.65rem;
-  }
-
-  .kfc-hero .kfc-hero__lead {
-    order: 5;
-    max-width: 38ch;
-    padding-inline: 1.25rem;
-    margin: 0 auto;
-    font-size: 0.94rem;
-    line-height: 1.55;
-    color: var(--kfc-grey);
-  }
-
-  .kfc-hero .kfc-hero__cta-group {
-    order: 6;
-    width: 100%;
-    padding-inline: 1.25rem;
-    margin-top: 1.25rem;
-    justify-content: center;
-  }
-
-  .kfc-hero .kfc-hero__stats {
-    order: 7;
-    width: calc(100% - 2rem);
-    margin-top: 1.5rem;
-    text-align: left;
+  #home .kfc-hero__main {
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.72);
   }
 }
 

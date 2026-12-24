@@ -48,7 +48,7 @@ const Navbar = ({ onJoinClick }) => {
       x: rect.left + targetWidth / 2,
       y: rect.top + targetHeight / 2,
       height: targetHeight,
-      startScale: window.innerWidth <= 520 ? 1.55 : 1.95,
+      startScale: window.innerWidth <= 520 ? 1.75 : 2.4,
     });
     setIntroStage('center');
   }, [introStage]);
@@ -57,8 +57,9 @@ const Navbar = ({ onJoinClick }) => {
     if (introStage !== 'center' || timersRef.current.length > 0) return;
 
     timersRef.current = [
-      window.setTimeout(() => setIntroStage('glide'), 460),
-      window.setTimeout(() => setIntroStage('done'), 1460),
+      window.setTimeout(() => setIntroStage('top-center'), 520),
+      window.setTimeout(() => setIntroStage('dock'), 1320),
+      window.setTimeout(() => setIntroStage('done'), 1980),
     ];
   }, [introStage]);
 
@@ -104,6 +105,12 @@ const Navbar = ({ onJoinClick }) => {
         transform: `translate3d(50vw, 50vh, 0) translate(-50%, -50%) scale(${logoTarget.startScale})`,
       };
     }
+    if (introStage === 'top-center') {
+      return {
+        height: `${logoTarget.height}px`,
+        transform: `translate3d(50vw, ${logoTarget.y}px, 0) translate(-50%, -50%) scale(1)`,
+      };
+    }
     return {
       height: `${logoTarget.height}px`,
       transform: `translate3d(${logoTarget.x}px, ${logoTarget.y}px, 0) translate(-50%, -50%) scale(1)`,
@@ -117,12 +124,11 @@ const Navbar = ({ onJoinClick }) => {
         typeof document !== 'undefined' &&
         createPortal(
           <div
-            className={`kfc-intro-layer ${
-              introStage === 'glide' ? 'kfc-intro-layer--fading' : ''
-            }`}
+            className={`kfc-intro-layer kfc-intro-layer--${introStage}`}
             aria-hidden="true"
           >
             <div className="kfc-intro-backdrop" />
+            <div className="kfc-intro-halo" />
             <img
               src={kesariLogo}
               alt=""
