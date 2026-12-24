@@ -9,7 +9,7 @@ const HeroSection = ({ onJoinClick }) => {
   const navigate = useNavigate();
 
   return (
-    <section id="home" className="kfc-hero">
+    <section id="home" className="kfc-hero kfc-hero--home">
       <div className="kfc-hero__media" aria-hidden="true">
         <img
           src={CLUB_IMAGES.heroBg}
