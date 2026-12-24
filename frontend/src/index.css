@@ -1,0 +1,2816 @@
+:root {
+  --kfc-jet: #080808;
+  --kfc-charcoal: #1c1c1c;
+  --kfc-charcoal-soft: #121212;
+  --kfc-orange: #f04a16;
+  --kfc-red: #b83218;
+  --kfc-white: #ffffff;
+  --kfc-grey: #d9d9d9;
+  --kfc-muted: #9a9a9a;
+  --kfc-border: rgba(255, 255, 255, 0.08);
+  --kfc-border-orange: rgba(240, 74, 22, 0.45);
+  --kfc-gradient: linear-gradient(135deg, #f04a16 0%, #b83218 100%);
+  --kfc-font-display: 'Barlow Condensed', sans-serif;
+  --kfc-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --kfc-radius-sm: 6px;
+  --kfc-radius-md: 12px;
+  --kfc-radius-lg: 18px;
+  --kfc-transition: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  overflow-x: clip;
+  background-color: var(--kfc-jet);
+  color: var(--kfc-white);
+  font-family: var(--kfc-font-body);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: var(--kfc-jet);
+  color: var(--kfc-white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Utilities */
+.kfc-container {
+  width: 100%;
+  padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
+  margin-inline: 0;
+}
+
+.kfc-section {
+  padding-block: clamp(3.5rem, 6vw, 5.25rem);
+  position: relative;
+  overflow-x: clip;
+}
+
+.kfc-section--charcoal {
+  background-color: var(--kfc-charcoal-soft);
+  border-top: 1px solid var(--kfc-border);
+  border-bottom: 1px solid var(--kfc-border);
+}
+
+.kfc-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+.kfc-section-header--center {
+  align-items: center;
+  text-align: center;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.kfc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--kfc-orange);
+}
+
+.kfc-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: var(--kfc-gradient);
+  display: inline-block;
+}
+
+.kfc-title {
+  margin: 0;
+  font-family: var(--kfc-font-display);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--kfc-white);
+}
+
+.kfc-title__accent {
+  background: var(--kfc-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kfc-subtitle {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--kfc-grey);
+  max-width: 60ch;
+}
+
+/* Reveal Animation */
+@keyframes kfcFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kfc-fade-up {
+  animation: kfcFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Buttons */
+.kfc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: var(--kfc-radius-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform var(--kfc-transition), box-shadow var(--kfc-transition),
+    background var(--kfc-transition), border-color var(--kfc-transition),
+    color var(--kfc-transition);
+  white-space: nowrap;
+}
+
+.kfc-btn--sm {
+  padding: 0.6rem 1.15rem;
+  font-size: 0.76rem;
+}
+
+.kfc-btn--md {
+  padding: 0.85rem 1.65rem;
+  font-size: 0.84rem;
+}
+
+.kfc-btn--lg {
+  padding: 1rem 2.1rem;
+  font-size: 0.9rem;
+}
+
+.kfc-btn--full {
+  width: 100%;
+}
+
+.kfc-btn--primary {
+  background: var(--kfc-gradient);
+  color: var(--kfc-white);
+  box-shadow: 0 10px 26px rgba(240, 74, 22, 0.28);
+}
+
+.kfc-btn--primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(240, 74, 22, 0.45);
+}
+
+.kfc-btn--outline {
+  background: rgba(28, 28, 28, 0.55);
+  color: var(--kfc-white);
+  border-color: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+}
+
+.kfc-btn--outline:hover:not(:disabled) {
+  border-color: var(--kfc-orange);
+  background: rgba(240, 74, 22, 0.14);
+  color: var(--kfc-white);
+  transform: translateY(-2px);
+}
+
+.kfc-btn--ghost {
+  background: transparent;
+  color: var(--kfc-grey);
+  border-color: var(--kfc-border);
+}
+
+.kfc-btn--ghost:hover:not(:disabled) {
+  border-color: var(--kfc-orange);
+  color: var(--kfc-white);
+}
+
+.kfc-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Form Inputs */
+.kfc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.kfc-field__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kfc-grey);
+}
+
+.kfc-field__control {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background-color: var(--kfc-jet);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--kfc-radius-sm);
+  color: var(--kfc-white);
+  font-size: 0.94rem;
+  font-family: inherit;
+  transition: border-color var(--kfc-transition), box-shadow var(--kfc-transition);
+}
+
+.kfc-field__control::placeholder {
+  color: #6b6b6b;
+}
+
+.kfc-field__control:focus {
+  outline: none;
+  border-color: var(--kfc-orange);
+  box-shadow: 0 0 0 3px rgba(240, 74, 22, 0.18);
+}
+
+.kfc-field__textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.kfc-field__error {
+  font-size: 0.78rem;
+  color: #ff6b4a;
+}
+
+/* Loader */
+.kfc-loader {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--kfc-grey);
+}
+
+.kfc-loader__ring {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--kfc-orange);
+  animation: kfcSpin 0.8s linear infinite;
+}
+
+@keyframes kfcSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Header & Logo */
+.kfc-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
+  padding-block: 0.9rem;
+  transition: background-color var(--kfc-transition), padding var(--kfc-transition),
+    border-color var(--kfc-transition), box-shadow var(--kfc-transition);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background-color: rgba(8, 8, 8, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.kfc-header--scrolled {
+  padding-block: 0.7rem;
+  background-color: rgba(8, 8, 8, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+.kfc-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.kfc-brand-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.kfc-logo {
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 10px rgba(255, 255, 255, 0.08));
+}
+
+.kfc-logo--header {
+  height: 44px;
+}
+
+.kfc-logo--footer {
+  height: 54px;
+}
+
+.kfc-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.kfc-nav__link {
+  position: relative;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--kfc-grey);
+  padding-block: 0.35rem;
+  transition: color var(--kfc-transition);
+}
+
+.kfc-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--kfc-gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--kfc-transition);
+}
+
+.kfc-nav__link:hover,
+.kfc-nav__link--active {
+  color: var(--kfc-white);
+}
+
+.kfc-nav__link--active::after,
+.kfc-nav__link:hover::after {
+  transform: scaleX(1);
+}
+
+.kfc-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.kfc-mobile-toggle {
+  display: none;
+  background: var(--kfc-charcoal);
+  border: 1px solid var(--kfc-border);
+  color: var(--kfc-white);
+  width: 42px;
+  height: 42px;
+  border-radius: var(--kfc-radius-sm);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.kfc-mobile-drawer {
+  display: none;
+}
+
+/* Hero Section */
+.kfc-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(5.25rem, 9vh, 6.25rem);
+  padding-bottom: clamp(1.1rem, 2.6vh, 2rem);
+  overflow: hidden;
+  background-color: var(--kfc-jet);
+}
+
+@media (min-width: 901px) and (min-height: 620px) {
+  .kfc-hero {
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+
+.kfc-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.kfc-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  filter: contrast(1.05) brightness(0.9);
+}
+
+.kfc-hero__media--training {
+  left: auto;
+  right: 0;
+  top: 72px;
+  bottom: 0;
+  width: 56%;
+}
+
+.kfc-hero__img--training {
+  object-position: center top;
+  filter: contrast(1.03) brightness(0.95);
+}
+
+.kfc-hero__img--membership {
+  object-position: 60% center;
+  filter: contrast(1.06) brightness(0.92);
+}
+
+.kfc-hero__img--contact {
+  object-position: center 45%;
+  filter: contrast(1.08) brightness(0.84);
+}
+
+.kfc-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 8, 8, 0.94) 0%, rgba(8, 8, 8, 0.8) 46%, rgba(8, 8, 8, 0.3) 100%),
+    linear-gradient(180deg, rgba(8, 8, 8, 0.72) 0%, rgba(8, 8, 8, 0.16) 40%, rgba(8, 8, 8, 0.97) 100%);
+}
+
+.kfc-hero__overlay--training {
+  background:
+    linear-gradient(90deg, #080808 0%, rgba(8, 8, 8, 0.74) 14%, rgba(8, 8, 8, 0.08) 34%, rgba(8, 8, 8, 0) 100%),
+    linear-gradient(180deg, rgba(8, 8, 8, 0.18) 0%, rgba(8, 8, 8, 0) 28%, rgba(8, 8, 8, 0.96) 100%);
+}
+
+.kfc-hero__media--coaches {
+  left: auto;
+  right: 0;
+  top: 72px;
+  bottom: 0;
+  width: 66%;
+}
+
+.kfc-hero__img--coaches {
+  object-position: right 24%;
+  filter: contrast(1.04) brightness(0.92);
+}
+
+.kfc-hero__overlay--coaches {
+  background:
+    linear-gradient(90deg, #080808 0%, rgba(8, 8, 8, 0.88) 18%, rgba(8, 8, 8, 0.28) 38%, rgba(8, 8, 8, 0) 58%),
+    linear-gradient(180deg, rgba(8, 8, 8, 0.14) 0%, rgba(8, 8, 8, 0) 28%, rgba(8, 8, 8, 0.96) 100%);
+}
+
+.kfc-hero__glow {
+  position: absolute;
+  right: -8%;
+  top: 18%;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 74, 22, 0.22) 0%, rgba(184, 50, 24, 0) 70%);
+  pointer-events: none;
+}
+
+.kfc-hero__content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(0.9rem, 2.2vh, 1.75rem);
+  padding-block: clamp(0.5rem, 1.5vh, 1.25rem) 0;
+}
+
+.kfc-hero__main {
+  margin-block: auto;
+}
+
+.kfc-hero__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.36rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(28, 28, 28, 0.85);
+  border: 1px solid rgba(240, 74, 22, 0.4);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--kfc-white);
+  margin-bottom: clamp(0.65rem, 1.6vh, 1.15rem);
+}
+
+.kfc-hero__tag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--kfc-orange);
+  box-shadow: 0 0 12px var(--kfc-orange);
+}
+
+.kfc-hero__headline {
+  margin: 0;
+  font-family: var(--kfc-font-display);
+  font-size: clamp(2.55rem, min(7.2vw, 10.2vh), 6.2rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  max-width: 14ch;
+}
+
+.kfc-hero__headline span {
+  display: block;
+  background: var(--kfc-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kfc-hero__supporting {
+  margin: clamp(0.75rem, 1.7vh, 1.15rem) 0 0.45rem;
+  font-family: var(--kfc-font-display);
+  font-size: clamp(1.2rem, min(2.1vw, 3vh), 1.7rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--kfc-white);
+}
+
+.kfc-hero__lead {
+  margin: 0;
+  max-width: 54ch;
+  color: var(--kfc-grey);
+  font-size: clamp(0.9rem, 1.45vh, 0.98rem);
+  line-height: 1.5;
+}
+
+.kfc-hero__cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: clamp(1rem, 2.4vh, 1.65rem);
+}
+
+.kfc-hero__stats {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--kfc-radius-md);
+  overflow: hidden;
+  margin-top: 0;
+}
+
+.kfc-stat-item {
+  background-color: rgba(14, 14, 14, 0.92);
+  backdrop-filter: blur(10px);
+  padding: clamp(0.8rem, 1.7vh, 1.15rem) 1.35rem;
+}
+
+.kfc-stat-item__value {
+  font-family: var(--kfc-font-display);
+  font-size: clamp(1.55rem, min(2.5vw, 3.6vh), 2.25rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--kfc-white);
+}
+
+.kfc-stat-item__label {
+  margin-top: 0.28rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kfc-grey);
+}
+
+/* About Section */
+.kfc-about__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(2rem, 3.5vw, 3.5rem);
+  align-items: center;
+}
+
+.kfc-about__visual {
+  position: relative;
+}
+
+.kfc-about__frame {
+  position: relative;
+  border-radius: var(--kfc-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--kfc-border);
+  background: var(--kfc-charcoal);
+}
+
+.kfc-about__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  filter: contrast(1.04) brightness(0.92);
+  transition: transform 0.6s ease;
+}
+
+.kfc-about__frame:hover .kfc-about__img {
+  transform: scale(1.04);
+}
+
+.kfc-about__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0.08) 0%, rgba(8, 8, 8, 0.72) 100%);
+  pointer-events: none;
+}
+
+.kfc-about__badge {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 2;
+  padding: 1rem 1.25rem;
+  border-radius: var(--kfc-radius-md);
+  background: rgba(8, 8, 8, 0.9);
+  border: 1px solid var(--kfc-border-orange);
+  backdrop-filter: blur(10px);
+}
+
+.kfc-about__badge strong {
+  display: block;
+  font-family: var(--kfc-font-display);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--kfc-orange);
+}
+
+.kfc-about__badge span {
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kfc-white);
+}
+
+.kfc-about__copy {
+  margin: 0 0 1.75rem;
+  color: var(--kfc-grey);
+  font-size: 1.02rem;
+}
+
+.kfc-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.kfc-highlight-card {
+  background-color: var(--kfc-charcoal);
+  border: 1px solid var(--kfc-border);
+  border-radius: var(--kfc-radius-md);
+  padding: 1.25rem;
+  transition: border-color var(--kfc-transition), transform var(--kfc-transition);
+}
+
+.kfc-highlight-card:hover {
+  border-color: var(--kfc-border-orange);
+  transform: translateY(-3px);
+}
+
+.kfc-highlight-card__icon {
+  color: var(--kfc-orange);
+  margin-bottom: 0.65rem;
+}
+
+.kfc-highlight-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--kfc-white);
+}
+
+.kfc-highlight-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--kfc-grey);
+  line-height: 1.5;
+}
+
+/* Coaches Section */
+.kfc-coaches-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.kfc-coach-card {
+  background-color: var(--kfc-charcoal);
+  border: 1px solid var(--kfc-border);
+  border-radius: var(--kfc-radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--kfc-transition), border-color var(--kfc-transition),
+    box-shadow var(--kfc-transition);
+}
+
+.kfc-coach-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--kfc-border-orange);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.6);
+}
+
+.kfc-coach-card__media {
+  position: relative;
+  aspect-ratio: 4 / 4.4;
+  overflow: hidden;
+  background-color: var(--kfc-jet);
+}
+
+.kfc-coach-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.6s ease;
+}
+
+.kfc-coach-card:hover .kfc-coach-card__img {
+  transform: scale(1.06);
+}
+
+.kfc-coach-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 48%, rgba(28, 28, 28, 0.96) 100%);
+}
+
+.kfc-coach-card__exp {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(8, 8, 8, 0.88);
+  border: 1px solid var(--kfc-border-orange);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--kfc-orange);
+}
+
+.kfc-coach-card__body {
+  padding: 1.4rem 1.5rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.kfc-coach-card__role {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kfc-orange);
+}
+
+.kfc-coach-card__name {
+  margin: 0;
+  font-family: var(--kfc-font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--kfc-white);
+}
+
+.kfc-coach-card__bio {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.9rem;
+  color: var(--kfc-grey);
+}
+
+.kfc-coach-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.kfc-pill {
+  font-size: 0.74rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--kfc-jet);
+  border: 1px solid var(--kfc-border);
+  color: var(--kfc-grey);
+}
+
+/* Membership Plans */
+.kfc-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.kfc-plan-card {
+  position: relative;
+  background-color: var(--kfc-charcoal);
+  border: 1px solid var(--kfc-border);
+  border-radius: var(--kfc-radius-lg);
+  padding: 2.2rem 1.9rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--kfc-transition), border-color var(--kfc-transition),
+    box-shadow var(--kfc-transition);
+}
+
+.kfc-plan-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.kfc-plan-card--featured {
+  background: linear-gradient(180deg, rgba(240, 74, 22, 0.14) 0%, rgba(28, 28, 28, 1) 42%);
+  border: 1.5px solid var(--kfc-orange);
+  box-shadow: 0 24px 54px rgba(240, 74, 22, 0.16);
+}
+
+.kfc-plan-card--featured:hover {
+  border-color: var(--kfc-orange);
+  box-shadow: 0 28px 60px rgba(240, 74, 22, 0.26);
+}
+
+.kfc-plan-card__badge {
+  position: absolute;
+  top: -13px;
+  left: 1.9rem;
+  padding: 0.32rem 0.9rem;
+  border-radius: 999px;
+  background: var(--kfc-gradient);
+  color: var(--kfc-white);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.kfc-plan-card__subtitle {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kfc-orange);
+}
+
+.kfc-plan-card__name {
+  margin: 0.4rem 0 0.75rem;
+  font-family: var(--kfc-font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.kfc-plan-card__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--kfc-border);
+}
+
+.kfc-plan-card__price {
+  font-family: var(--kfc-font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--kfc-white);
+}
+
+.kfc-plan-card__period {
+  font-size: 0.9rem;
+  color: var(--kfc-grey);
+}
+
+.kfc-plan-card__desc {
+  margin: 1.15rem 0 1.4rem;
+  font-size: 0.9rem;
+  color: var(--kfc-grey);
+}
+
+.kfc-plan-card__features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+  flex: 1;
+}
+
+.kfc-plan-card__features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  color: var(--kfc-white);
+}
+
+.kfc-plan-card__check {
+  color: var(--kfc-orange);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Services Auto-Scrolling Carousel */
+.kfc-services-carousel {
+  position: relative;
+}
+
+.kfc-services-viewport {
+  overflow: hidden;
+  padding-block: 1.25rem 1.75rem;
+  padding-inline: 0.35rem;
+  margin-inline: -0.35rem;
+}
+
+.kfc-services-track {
+  --gap: 1.5rem;
+  --visible: 3;
+  --offset: 0;
+  display: flex;
+  width: 100%;
+  gap: var(--gap);
+  transform: translate3d(
+    calc(-1 * var(--offset) * ((100% + var(--gap)) / var(--visible))),
+    0,
+    0
+  );
+  will-change: transform;
+}
+
+.kfc-service-card {
+  flex: 0 0 calc((100% - (var(--visible) - 1) * var(--gap)) / var(--visible));
+  background-color: var(--kfc-charcoal);
+  border: 1px solid var(--kfc-border);
+  border-radius: var(--kfc-radius-lg);
+  padding: 1.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease,
+    box-shadow 0.45s ease,
+    opacity 0.45s ease,
+    background 0.45s ease;
+}
+
+.kfc-service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--kfc-gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--kfc-transition);
+}
+
+.kfc-service-card--dim {
+  opacity: 0.68;
+  transform: scale(0.97);
+}
+
+.kfc-service-card--dim:hover {
+  opacity: 0.96;
+  border-color: var(--kfc-border-orange);
+}
+
+.kfc-service-card--active {
+  opacity: 1;
+  transform: translateY(-6px) scale(1.02);
+  background: linear-gradient(160deg, rgba(240, 74, 22, 0.14) 0%, rgba(28, 28, 28, 1) 46%);
+  border-color: var(--kfc-orange);
+  box-shadow: 0 22px 48px rgba(240, 74, 22, 0.18), 0 12px 28px rgba(0, 0, 0, 0.65);
+}
+
+.kfc-service-card--active::before,
+.kfc-service-card:hover::before {
+  transform: scaleX(1);
+}
+
+.kfc-service-card--active .kfc-service-card__num {
+  color: var(--kfc-orange);
+}
+
+.kfc-service-card--active .kfc-service-card__icon-box {
+  background: var(--kfc-gradient);
+  border-color: transparent;
+  color: var(--kfc-white);
+  box-shadow: 0 8px 20px rgba(240, 74, 22, 0.35);
+}
+
+.kfc-services-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.kfc-carousel-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--kfc-charcoal);
+  border: 1px solid var(--kfc-border);
+  color: var(--kfc-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--kfc-transition);
+}
+
+.kfc-carousel-arrow:hover {
+  background: var(--kfc-gradient);
+  border-color: transparent;
+  transform: translateY(-1px);
+}
+
+.kfc-carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.kfc-carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  padding: 0;
+  border: none;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: width var(--kfc-transition), background var(--kfc-transition);
+}
+
+.kfc-carousel-dot--active {
+  width: 32px;
+  background: var(--kfc-gradient);
+}
+
+.kfc-service-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.35rem;
+}
+
+.kfc-service-card__icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--kfc-radius-md);
+  background: rgba(240, 74, 22, 0.14);
+  border: 1px solid rgba(240, 74, 22, 0.35);
+  color: var(--kfc-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kfc-service-card__num {
+  font-family: var(--kfc-font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.14);
+}
+
+.kfc-service-card__tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--kfc-orange);
+}
+
+.kfc-service-card__title {
+  margin: 0.35rem 0 0.75rem;
+  font-family: var(--kfc-font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+.kfc-service-card__desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.92rem;
+  color: var(--kfc-grey);
+}
+
+.kfc-service-card__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Gallery Section */
+.kfc-gallery__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.kfc-filter-btn {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: var(--kfc-charcoal);
+  border: 1px solid var(--kfc-border);
+  color: var(--kfc-grey);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--kfc-transition);
+}
+
+.kfc-filter-btn:hover,
+.kfc-filter-btn--active {
+  background: var(--kfc-gradient);
+  border-color: transparent;
+  color: var(--kfc-white);
+}
+
+.kfc-gallery__header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.kfc-gallery__header-row .kfc-section-header {
+  margin-bottom: 0;
+}
+
+.kfc-gallery-carousel {
+  position: relative;
+}
+
+.kfc-gallery-viewport {
+  overflow: hidden;
+  padding-block: 1.25rem 1.75rem;
+  padding-inline: 0.35rem;
+  margin-inline: -0.35rem;
+}
+
+.kfc-gallery-track {
+  --gallery-visible: 3;
+  --gallery-gap: 1.5rem;
+  display: flex;
+  width: 100%;
+  gap: var(--gallery-gap);
+  will-change: transform;
+}
+
+.kfc-gallery-track--single {
+  justify-content: center;
+}
+
+.kfc-gallery-item {
+  flex: 0 0 calc((100% - (var(--gallery-visible) - 1) * var(--gallery-gap)) / var(--gallery-visible));
+  position: relative;
+  border-radius: var(--kfc-radius-md);
+  overflow: hidden;
+  border: 1.5px solid var(--kfc-border);
+  background: var(--kfc-charcoal);
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease,
+    box-shadow 0.45s ease,
+    opacity 0.45s ease,
+    filter 0.45s ease;
+}
+
+.kfc-gallery-item--dim {
+  opacity: 0.56;
+  transform: scale(0.96);
+  filter: brightness(0.8);
+}
+
+.kfc-gallery-item--dim:hover {
+  opacity: 0.96;
+  border-color: var(--kfc-border-orange);
+  filter: brightness(0.96);
+}
+
+.kfc-gallery-item--active {
+  opacity: 1;
+  transform: scale(1.045);
+  border-color: var(--kfc-orange);
+  box-shadow: 0 22px 46px rgba(240, 74, 22, 0.25), 0 12px 26px rgba(0, 0, 0, 0.65);
+  filter: brightness(1);
+  z-index: 2;
+}
+
+.kfc-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.kfc-gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.kfc-gallery-item__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(8, 8, 8, 0.92) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.25rem;
+}
+
+.kfc-gallery-item__cat {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--kfc-orange);
+}
+
+.kfc-gallery-item__title {
+  font-family: var(--kfc-font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--kfc-white);
+  margin-top: 0.2rem;
+}
+
+/* Testimonials */
+.kfc-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.kfc-testimonial-card {
+  background-color: var(--kfc-charcoal);
+  border: 1px solid var(--kfc-border);
+  border-radius: var(--kfc-radius-lg);
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.4rem;
+  transition: transform var(--kfc-transition), border-color var(--kfc-transition);
+}
+
+.kfc-testimonial-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--kfc-border-orange);
+}
+
+.kfc-testimonial-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.kfc-stars {
+  display: inline-flex;
+  gap: 0.2rem;
+  color: var(--kfc-orange);
+}
+
+.kfc-metric-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(240, 74, 22, 0.14);
+  color: var(--kfc-orange);
+  border: 1px solid rgba(240, 74, 22, 0.35);
+}
+
+.kfc-testimonial-card__quote {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--kfc-grey);
+}
+
+.kfc-testimonial-card__author strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--kfc-white);
+}
+
+.kfc-testimonial-card__author span {
+  font-size: 0.82rem;
+  color: var(--kfc-muted);
+}
+
+/* Contact Section */
+.kfc-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: stretch;
+}
+
+.kfc-contact-panel,
+.kfc-form-panel {
+  min-width: 0;
+  background-color: var(--kfc-charcoal);
+  border: 1px solid var(--kfc-border);
+  border-radius: var(--kfc-radius-lg);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.kfc-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.kfc-contact-item {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: clamp(0.85rem, 2vw, 1rem);
+  border-radius: var(--kfc-radius-md);
+  background-color: var(--kfc-jet);
+  border: 1px solid var(--kfc-border);
+}
+
+.kfc-contact-item > div:last-child {
+  min-width: 0;
+  flex: 1;
+}
+
+.kfc-contact-item p,
+.kfc-contact-item a {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--kfc-white);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.kfc-contact-item__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--kfc-radius-sm);
+  background: rgba(240, 74, 22, 0.14);
+  color: var(--kfc-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kfc-contact-item strong {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kfc-orange);
+  margin-bottom: 0.2rem;
+}
+
+.kfc-map-placeholder {
+  position: relative;
+  border-radius: var(--kfc-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--kfc-border-orange);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(240, 74, 22, 0.18), rgba(8, 8, 8, 0.96) 65%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 28px),
+    var(--kfc-jet);
+  min-height: 215px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  gap: 0.55rem;
+}
+
+.kfc-map-pin {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--kfc-gradient);
+  color: var(--kfc-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 28px rgba(240, 74, 22, 0.5);
+}
+
+.kfc-map-placeholder strong {
+  font-family: var(--kfc-font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.kfc-map-placeholder span {
+  font-size: 0.85rem;
+  color: var(--kfc-grey);
+  max-width: 36ch;
+}
+
+.kfc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.kfc-form-grid--full {
+  grid-column: 1 / -1;
+}
+
+.kfc-alert-success {
+  padding: 1rem 1.15rem;
+  border-radius: var(--kfc-radius-md);
+  background: rgba(240, 74, 22, 0.14);
+  border: 1px solid var(--kfc-orange);
+  color: var(--kfc-white);
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* Footer */
+.kfc-footer {
+  background-color: #050505;
+  padding-top: 3.5rem;
+  padding-bottom: 1.5rem;
+  position: relative;
+}
+
+.kfc-footer__accent-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--kfc-gradient);
+}
+
+.kfc-footer__grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr 0.95fr 1.25fr;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--kfc-border);
+}
+
+.kfc-footer__desc {
+  margin: 1.1rem 0 1.35rem;
+  font-size: 0.92rem;
+  color: var(--kfc-grey);
+  max-width: 36ch;
+}
+
+.kfc-footer__socials {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.kfc-social-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--kfc-radius-sm);
+  background: var(--kfc-charcoal);
+  border: 1px solid var(--kfc-border);
+  color: var(--kfc-grey);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--kfc-transition);
+}
+
+.kfc-social-btn:hover {
+  background: var(--kfc-gradient);
+  border-color: transparent;
+  color: var(--kfc-white);
+  transform: translateY(-2px);
+}
+
+.kfc-footer__heading {
+  margin: 0 0 1.1rem;
+  font-family: var(--kfc-font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kfc-white);
+}
+
+.kfc-footer__links,
+.kfc-footer__contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.kfc-footer__link {
+  font-size: 0.9rem;
+  color: var(--kfc-grey);
+  transition: color var(--kfc-transition), padding-left var(--kfc-transition);
+}
+
+.kfc-footer__link:hover {
+  color: var(--kfc-orange);
+  padding-left: 4px;
+}
+
+.kfc-footer__cta-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--kfc-orange);
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.kfc-footer__contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.88rem;
+  color: var(--kfc-grey);
+}
+
+.kfc-footer__icon {
+  color: var(--kfc-orange);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.kfc-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  font-size: 0.82rem;
+  color: var(--kfc-muted);
+}
+
+.kfc-footer__bottom p {
+  margin: 0;
+}
+
+.kfc-footer__motto {
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: var(--kfc-grey);
+}
+
+/* Modal & Lightbox */
+.kfc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.84);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+.kfc-modal {
+  width: min(560px, 100%);
+  max-height: calc(100dvh - 2.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  background: var(--kfc-charcoal);
+  border: 1px solid var(--kfc-border-orange);
+  border-radius: var(--kfc-radius-lg);
+  padding: clamp(1.4rem, 3vw, 2rem);
+  position: relative;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.75);
+}
+
+.kfc-modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--kfc-jet);
+  border: 1px solid var(--kfc-border);
+  color: var(--kfc-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.kfc-lightbox {
+  width: min(920px, 100%);
+  background: var(--kfc-charcoal);
+  border: 1px solid var(--kfc-border);
+  border-radius: var(--kfc-radius-lg);
+  overflow: hidden;
+  position: relative;
+}
+
+.kfc-lightbox img {
+  width: 100%;
+  max-height: 74vh;
+  object-fit: cover;
+}
+
+.kfc-lightbox__caption {
+  padding: 1rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.kfc-app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.kfc-app-shell > main {
+  flex: 1 0 auto;
+  overflow-x: clip;
+}
+
+/* Dedicated Page Header */
+.kfc-page-header {
+  position: relative;
+  padding-top: clamp(7.25rem, 12vh, 9rem);
+  padding-bottom: clamp(2.75rem, 5vh, 4rem);
+  background:
+    linear-gradient(180deg, rgba(28, 28, 28, 0.55) 0%, rgba(8, 8, 8, 1) 100%);
+  border-bottom: 1px solid var(--kfc-border);
+  overflow: hidden;
+}
+
+.kfc-page-header__glow {
+  position: absolute;
+  top: -30%;
+  right: 10%;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 74, 22, 0.16) 0%, rgba(184, 50, 24, 0) 70%);
+  pointer-events: none;
+}
+
+.kfc-page-header__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.kfc-page-header__title {
+  margin: 0;
+  font-family: var(--kfc-font-display);
+  font-size: clamp(2.8rem, 6.2vw, 4.8rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--kfc-white);
+}
+
+/* Home Quick-Explore Cards */
+.kfc-explore-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.kfc-explore-card {
+  background-color: var(--kfc-charcoal);
+  border: 1px solid var(--kfc-border);
+  border-radius: var(--kfc-radius-lg);
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform var(--kfc-transition), border-color var(--kfc-transition),
+    box-shadow var(--kfc-transition);
+}
+
+.kfc-explore-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--kfc-border-orange);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.kfc-explore-card h3 {
+  margin: 0.35rem 0 0;
+  font-family: var(--kfc-font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--kfc-white);
+}
+
+.kfc-explore-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--kfc-grey);
+  flex: 1;
+}
+
+.kfc-explore-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kfc-orange);
+  margin-top: 0.35rem;
+}
+
+/* CTA Banner */
+.kfc-cta-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.kfc-cta-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Training Page Grid & Schedule */
+.kfc-training-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.kfc-training-reveal {
+  display: flex;
+  height: 100%;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms);
+}
+
+.kfc-training-reveal--left {
+  transform: translate3d(-38px, 0, 0) scale(0.96);
+}
+
+.kfc-training-reveal--up {
+  transform: translate3d(0, 38px, 0) scale(0.96);
+}
+
+.kfc-training-reveal--right {
+  transform: translate3d(38px, 0, 0) scale(0.96);
+}
+
+.kfc-training-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.kfc-training-card {
+  width: 100%;
+  background-color: var(--kfc-charcoal);
+  border: 1px solid var(--kfc-border);
+  border-radius: var(--kfc-radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--kfc-transition), border-color var(--kfc-transition),
+    box-shadow var(--kfc-transition);
+}
+
+.kfc-training-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--kfc-orange);
+  box-shadow: 0 20px 44px rgba(240, 74, 22, 0.18), 0 12px 26px rgba(0, 0, 0, 0.6);
+}
+
+.kfc-training-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--kfc-jet);
+}
+
+.kfc-training-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.kfc-training-card:hover .kfc-training-card__media img {
+  transform: scale(1.06);
+}
+
+.kfc-training-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(28, 28, 28, 0.92) 100%);
+}
+
+.kfc-training-card__cat {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  z-index: 2;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--kfc-gradient);
+  color: var(--kfc-white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.kfc-training-card__body {
+  padding: 1.4rem 1.5rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.kfc-training-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--kfc-orange);
+}
+
+.kfc-training-card__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.kfc-training-card__title {
+  margin: 0;
+  font-family: var(--kfc-font-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.04;
+  color: var(--kfc-white);
+}
+
+.kfc-training-card__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--kfc-grey);
+  flex: 1;
+}
+
+.kfc-training-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  margin-top: 0.35rem;
+  border-top: 1px solid var(--kfc-border);
+}
+
+.kfc-training-card__focus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--kfc-muted);
+}
+
+.kfc-training-card__cta {
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--kfc-orange);
+  cursor: pointer;
+}
+
+.kfc-schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.kfc-schedule-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  background-color: var(--kfc-charcoal);
+  border: 1px solid var(--kfc-border);
+  border-radius: var(--kfc-radius-md);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.kfc-schedule-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--kfc-gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kfc-schedule-card:hover {
+  border-color: var(--kfc-border-orange);
+  transform: translateY(-2px);
+}
+
+.kfc-schedule-card--active,
+.kfc-schedule-card--active:hover {
+  transform: translateY(-4px) scale(1.03);
+  background: linear-gradient(155deg, rgba(240, 74, 22, 0.14) 0%, rgba(28, 28, 28, 1) 52%);
+  border-color: var(--kfc-orange);
+  box-shadow: 0 18px 40px rgba(240, 74, 22, 0.24), 0 10px 24px rgba(0, 0, 0, 0.65);
+  z-index: 1;
+}
+
+.kfc-schedule-card--active::before {
+  transform: scaleX(1);
+}
+
+.kfc-schedule-card:focus-visible {
+  outline: 2px solid var(--kfc-orange);
+  outline-offset: 2px;
+}
+
+.kfc-schedule-card__day {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(240, 74, 22, 0.14);
+  border: 1px solid var(--kfc-border-orange);
+  color: var(--kfc-orange);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.kfc-schedule-card--active .kfc-schedule-card__day {
+  background: var(--kfc-gradient);
+  border-color: transparent;
+  color: var(--kfc-white);
+}
+
+.kfc-schedule-card__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.kfc-schedule-card__row strong {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kfc-muted);
+}
+
+.kfc-schedule-card__row span {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--kfc-white);
+}
+
+/* Membership Page Exact Image Hero */
+.kfc-membership-hero {
+  width: 100%;
+  background-color: #0a0a0a;
+  padding-top: 76px;
+}
+
+.kfc-membership-hero__frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #0a0a0a;
+}
+
+.kfc-membership-hero__img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.kfc-membership-hero__hotspot {
+  position: absolute;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.kfc-membership-hero__hotspot:focus-visible {
+  outline: 2px solid var(--kfc-orange);
+  outline-offset: 2px;
+}
+
+.kfc-membership-hero__hotspot--home {
+  left: 3.6%;
+  top: 17%;
+  width: 3.6%;
+  height: 3.5%;
+}
+
+.kfc-membership-hero__hotspot--compare {
+  left: 3.8%;
+  top: 73%;
+  width: 13.8%;
+  height: 8.7%;
+}
+
+.kfc-membership-hero__hotspot--visit {
+  left: 18.85%;
+  top: 72.9%;
+  width: 10.6%;
+  height: 8.9%;
+}
+
+@media (max-width: 680px) {
+  .kfc-membership-hero {
+    padding-top: 68px;
+  }
+}
+
+/* Membership Perks Strip (Image 1 adapted to Jet Black, Kesari Orange & White) */
+.kfc-perks-strip {
+  background-color: var(--kfc-jet);
+  border-top: 1px solid var(--kfc-border);
+  border-bottom: 1px solid var(--kfc-border);
+  padding-block: 1.75rem;
+}
+
+.kfc-perks-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+}
+
+.kfc-perks-strip__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 0.65rem 1.25rem;
+  position: relative;
+}
+
+.kfc-perks-strip__item + .kfc-perks-strip__item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.kfc-perks-strip__icon {
+  color: var(--kfc-orange);
+  flex-shrink: 0;
+}
+
+.kfc-perks-strip__label {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--kfc-white);
+}
+
+/* Dedicated Member Ratings Section */
+.kfc-rating-overview {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.kfc-rating-summary,
+.kfc-rating-bars {
+  background-color: var(--kfc-charcoal);
+  border: 1px solid var(--kfc-border);
+  border-radius: var(--kfc-radius-lg);
+  padding: 2rem;
+}
+
+.kfc-rating-summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.85rem;
+  background: linear-gradient(145deg, rgba(240, 74, 22, 0.12) 0%, rgba(28, 28, 28, 1) 55%);
+  border-color: var(--kfc-border-orange);
+}
+
+.kfc-rating-summary__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(8, 8, 8, 0.85);
+  border: 1px solid var(--kfc-border-orange);
+  color: var(--kfc-orange);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.kfc-rating-summary__score-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.kfc-rating-summary__number {
+  font-family: var(--kfc-font-display);
+  font-size: clamp(3.5rem, 6vw, 4.75rem);
+  font-weight: 800;
+  line-height: 0.9;
+  color: var(--kfc-white);
+}
+
+.kfc-rating-summary__out-of {
+  font-family: var(--kfc-font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--kfc-grey);
+}
+
+.kfc-rating-summary__caption {
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+  color: var(--kfc-grey);
+}
+
+.kfc-rating-bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.kfc-rating-bar-row__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.45rem;
+}
+
+.kfc-rating-bar-row__label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--kfc-white);
+}
+
+.kfc-rating-bar-row__score {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--kfc-orange);
+}
+
+.kfc-rating-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--kfc-jet);
+  border: 1px solid var(--kfc-border);
+  overflow: hidden;
+}
+
+.kfc-rating-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--kfc-gradient);
+}
+
+/* Split Ready-To-Join Banner (Image 2 adapted to Black, Kesari Orange & White) */
+.kfc-join-banner {
+  width: 100%;
+  background-color: var(--kfc-jet);
+  overflow: hidden;
+}
+
+.kfc-join-banner__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: stretch;
+}
+
+.kfc-join-banner__media {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--kfc-jet);
+}
+
+.kfc-join-banner__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: contrast(1.08) brightness(0.84);
+}
+
+.kfc-join-banner__media-fade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 8, 8, 0.25) 0%, rgba(8, 8, 8, 0.15) 62%, #f04a16 100%),
+    linear-gradient(180deg, rgba(8, 8, 8, 0.22) 0%, rgba(8, 8, 8, 0.35) 100%);
+}
+
+.kfc-join-banner__panel {
+  position: relative;
+  background: linear-gradient(135deg, #f04a16 0%, #d43c16 65%, #b83218 100%);
+  display: flex;
+  align-items: center;
+  padding: clamp(2rem, 3.2vw, 2.85rem) clamp(1.75rem, 4.5vw, 4rem);
+  overflow: hidden;
+}
+
+.kfc-join-banner__shape {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 34%;
+  background: rgba(255, 255, 255, 0.06);
+  clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.kfc-join-banner__content {
+  position: relative;
+  z-index: 1;
+  max-width: 580px;
+}
+
+.kfc-join-banner__title {
+  margin: 0;
+  font-family: var(--kfc-font-display);
+  font-size: clamp(2.15rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--kfc-white);
+}
+
+.kfc-join-banner__text {
+  margin: 0.75rem 0 1.35rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.kfc-join-banner__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.85rem;
+  border-radius: 4px;
+  border: none;
+  background-color: var(--kfc-white);
+  color: var(--kfc-jet);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(8, 8, 8, 0.25);
+  transition: transform var(--kfc-transition), box-shadow var(--kfc-transition),
+    background-color var(--kfc-transition);
+}
+
+.kfc-join-banner__btn:hover {
+  transform: translateY(-2px);
+  background-color: #f4f4f4;
+  box-shadow: 0 16px 34px rgba(8, 8, 8, 0.36);
+}
+
+/* Global Kesari Method Consultation CTA Banner */
+.kfc-method-cta {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(135deg, #f04a16 0%, #d43c16 62%, #b83218 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.kfc-method-cta__shape {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 46%;
+  width: 28%;
+  background: rgba(255, 255, 255, 0.05);
+  clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.kfc-method-cta__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 0.9fr 1.15fr 1px 1fr;
+  align-items: center;
+  gap: clamp(1.25rem, 2.8vw, 2.75rem);
+}
+
+.kfc-method-cta__headline-col,
+.kfc-method-cta__action-col {
+  padding-block: clamp(2rem, 3.4vw, 2.9rem);
+}
+
+.kfc-method-cta__title {
+  margin: 0;
+  font-family: var(--kfc-font-display);
+  font-size: clamp(2.15rem, 3.6vw, 3.25rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--kfc-white);
+}
+
+.kfc-method-cta__title span {
+  display: block;
+}
+
+.kfc-method-cta__divider {
+  width: 1px;
+  height: 112px;
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+.kfc-method-cta__text {
+  margin: 0 0 1.25rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.94);
+  max-width: 36ch;
+}
+
+.kfc-method-cta__media {
+  align-self: end;
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 0.75rem;
+}
+
+.kfc-method-cta__img {
+  width: 100%;
+  max-width: 330px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(8, 8, 8, 0.28));
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1060px) {
+  .kfc-nav {
+    gap: 1.15rem;
+  }
+
+  .kfc-explore-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kfc-gallery-track {
+    --gallery-visible: 2;
+  }
+
+  .kfc-coaches-grid,
+  .kfc-plans-grid,
+  .kfc-testimonials-grid,
+  .kfc-training-grid,
+  .kfc-schedule-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kfc-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kfc-perks-strip__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0.75rem;
+  }
+
+  .kfc-perks-strip__item {
+    justify-content: flex-start;
+  }
+
+  .kfc-method-cta__grid {
+    grid-template-columns: 0.85fr 1fr 1fr;
+  }
+
+  .kfc-method-cta__divider {
+    display: none;
+  }
+
+  .kfc-training-reveal--left,
+  .kfc-training-reveal--up,
+  .kfc-training-reveal--right {
+    transform: translate3d(0, 26px, 0) scale(0.97);
+    transition-delay: 0ms;
+  }
+}
+
+@media (max-width: 900px) {
+  .kfc-nav,
+  .kfc-header__cta {
+    display: none;
+  }
+
+  .kfc-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .kfc-mobile-drawer {
+    display: block;
+    position: fixed;
+    inset: 68px 0 0 0;
+    background: rgba(8, 8, 8, 0.98);
+    backdrop-filter: blur(18px);
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform var(--kfc-transition), visibility var(--kfc-transition);
+    z-index: 999;
+    padding: 2rem 1.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .kfc-mobile-drawer--open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .kfc-mobile-drawer__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100%;
+    gap: 2rem;
+  }
+
+  .kfc-mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .kfc-mobile-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--kfc-radius-md);
+    background: var(--kfc-charcoal);
+    border: 1px solid var(--kfc-border);
+    font-family: var(--kfc-font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .kfc-mobile-nav__link--active {
+    border-color: var(--kfc-orange);
+    color: var(--kfc-orange);
+  }
+
+  .kfc-mobile-nav__idx {
+    font-size: 0.9rem;
+    color: var(--kfc-orange);
+  }
+
+  .kfc-about__grid,
+  .kfc-contact-grid,
+  .kfc-rating-overview,
+  .kfc-join-banner__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kfc-join-banner__media {
+    min-height: 240px;
+  }
+
+  .kfc-join-banner__media-fade {
+    background: linear-gradient(180deg, rgba(8, 8, 8, 0.25) 0%, rgba(8, 8, 8, 0.15) 60%, #f04a16 100%);
+  }
+
+  .kfc-perks-strip__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kfc-perks-strip__item::before {
+    display: none;
+  }
+
+  .kfc-method-cta__grid {
+    grid-template-columns: 1fr;
+    padding-top: 2rem;
+    gap: 1.25rem;
+  }
+
+  .kfc-method-cta__headline-col,
+  .kfc-method-cta__action-col {
+    padding-block: 0;
+  }
+
+  .kfc-method-cta__media {
+    order: 3;
+    justify-content: center;
+    padding-top: 0.5rem;
+  }
+
+  .kfc-method-cta__img {
+    max-width: 280px;
+  }
+
+  .kfc-hero__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kfc-hero__media--training,
+  .kfc-hero__media--coaches {
+    width: 100%;
+    top: 68px;
+  }
+
+  .kfc-hero__img--coaches {
+    object-position: 62% top;
+  }
+
+  .kfc-hero__overlay--training,
+  .kfc-hero__overlay--coaches {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 8, 8, 0.42) 0%,
+      rgba(8, 8, 8, 0.78) 52%,
+      rgba(8, 8, 8, 0.98) 100%
+    );
+  }
+}
+
+@media (max-width: 680px) {
+  .kfc-section {
+    padding-block: 4rem;
+  }
+
+  .kfc-logo--header {
+    height: 36px;
+  }
+
+  .kfc-highlights-grid,
+  .kfc-explore-grid,
+  .kfc-coaches-grid,
+  .kfc-plans-grid,
+  .kfc-testimonials-grid,
+  .kfc-training-grid,
+  .kfc-schedule-grid,
+  .kfc-footer__grid,
+  .kfc-form-grid,
+  .kfc-perks-strip__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kfc-gallery-track {
+    --gallery-visible: 1;
+  }
+
+  .kfc-gallery-item--active {
+    transform: scale(1);
+  }
+
+  .kfc-perks-strip__item {
+    padding-inline: 0;
+  }
+
+  .kfc-service-card--active {
+    transform: translateY(-4px) scale(1);
+  }
+
+  .kfc-schedule-card--active,
+  .kfc-schedule-card--active:hover {
+    transform: translateY(-2px) scale(1.015);
+  }
+
+  .kfc-training-reveal--left,
+  .kfc-training-reveal--up,
+  .kfc-training-reveal--right {
+    transform: translate3d(0, 26px, 0) scale(0.97);
+    transition-delay: 0ms;
+  }
+
+  .kfc-hero__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .kfc-container {
+    padding-inline: 1rem;
+  }
+
+  .kfc-stat-item {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .kfc-about__badge {
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .kfc-about__badge strong {
+    font-size: 1.45rem;
+  }
+
+  .kfc-plan-card,
+  .kfc-rating-summary,
+  .kfc-rating-bars,
+  .kfc-testimonial-card,
+  .kfc-service-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .kfc-hero__cta-group .kfc-btn,
+  .kfc-cta-banner__actions .kfc-btn {
+    width: 100%;
+  }
+
+  .kfc-footer__contact-list li {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kfc-training-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
