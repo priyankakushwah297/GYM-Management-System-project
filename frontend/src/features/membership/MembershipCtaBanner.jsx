@@ -27,7 +27,7 @@ const MembershipCtaBanner = ({ onJoinClick }) => {
             <button
               type="button"
               className="kfc-join-banner__btn"
-              onClick={() => onJoinClick('Quarterly')}
+              onClick={() => onJoinClick()}
             >
               JOIN NOW <ArrowUpRight size={17} />
             </button>

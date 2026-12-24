@@ -4,15 +4,17 @@ import { X, CheckCircle2, ArrowUpRight } from 'lucide-react';
 import Button from '../../components/common/Button';
 import Input from '../../components/common/Input';
 
-const JoinModal = ({ isOpen, initialPlan = 'Quarterly', onClose }) => {
+const JoinModal = ({ isOpen, initialPlan = '', onClose }) => {
   const [plan, setPlan] = useState(initialPlan);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
+  const [planError, setPlanError] = useState('');
   const [confirmed, setConfirmed] = useState(false);
 
   useEffect(() => {
-    setPlan(initialPlan || 'Quarterly');
+    setPlan(initialPlan || '');
+    setPlanError('');
     setConfirmed(false);
   }, [initialPlan, isOpen]);
 
@@ -89,6 +91,11 @@ const JoinModal = ({ isOpen, initialPlan = 'Quarterly', onClose }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!plan) {
+      setPlanError('Please select a membership plan.');
+      return;
+    }
+    setPlanError('');
     setConfirmed(true);
   };
 
@@ -173,13 +180,18 @@ const JoinModal = ({ isOpen, initialPlan = 'Quarterly', onClose }) => {
               label="Selected Plan"
               name="joinPlan"
               as="select"
+              placeholder="Select a plan"
               value={plan}
-              onChange={(e) => setPlan(e.target.value)}
+              error={planError}
+              onChange={(e) => {
+                setPlan(e.target.value);
+                if (planError) setPlanError('');
+              }}
               className="kfc-form-grid--full"
               options={[
-                { value: 'Monthly', label: 'Monthly Plan — ₹3,499 / month' },
-                { value: 'Quarterly', label: 'Quarterly Plan — ₹8,499 / 3 months (Recommended)' },
-                { value: 'Yearly', label: 'Yearly Plan — ₹28,499 / year' },
+                { value: 'Monthly', label: 'Monthly — ₹3,499 / month' },
+                { value: 'Quarterly', label: 'Quarterly — ₹8,499 / 3 mo (Recommended)' },
+                { value: 'Yearly', label: 'Yearly — ₹28,499 / year' },
               ]}
             />
             <div className="kfc-form-grid--full" style={{ marginTop: '0.4rem' }}>

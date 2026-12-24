@@ -52,7 +52,7 @@ const MembershipHero = ({ onJoinClick }) => {
             <Button
               variant="primary"
               size="lg"
-              onClick={() => onJoinClick('Quarterly')}
+              onClick={() => onJoinClick()}
             >
               Join Now <ArrowUpRight size={18} />
             </Button>

@@ -54,7 +54,7 @@ const CoachesHero = ({ onJoinClick }) => {
             <Button
               variant="primary"
               size="lg"
-              onClick={() => onJoinClick('Quarterly')}
+              onClick={() => onJoinClick()}
             >
               Book Trial Session <ArrowUpRight size={18} />
             </Button>

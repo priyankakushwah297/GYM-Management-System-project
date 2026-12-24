@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import kesariLogo from '../../assets/kesari-logo.png';
@@ -8,7 +9,58 @@ import Button from '../common/Button';
 const Navbar = ({ onJoinClick }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [introStage, setIntroStage] = useState(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return 'done';
+    }
+    return 'init';
+  });
+  const [logoTarget, setLogoTarget] = useState(null);
+  const brandLogoRef = useRef(null);
+  const timersRef = useRef([]);
   const { pathname } = useLocation();
+
+  useEffect(() => {
+    return () => {
+      timersRef.current.forEach((id) => window.clearTimeout(id));
+      timersRef.current = [];
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    if (introStage !== 'init') return;
+
+    const logoEl = brandLogoRef.current;
+    if (!logoEl) {
+      setIntroStage('done');
+      return;
+    }
+
+    const rect = logoEl.getBoundingClientRect();
+    const fallbackHeight = window.innerWidth <= 680 ? 36 : 44;
+    const targetHeight = rect.height || fallbackHeight;
+    const targetWidth = rect.width || (targetHeight * 2000) / 661;
+
+    setLogoTarget({
+      x: rect.left + targetWidth / 2,
+      y: rect.top + targetHeight / 2,
+      height: targetHeight,
+      startScale: window.innerWidth <= 520 ? 1.55 : 1.95,
+    });
+    setIntroStage('center');
+  }, [introStage]);
+
+  useEffect(() => {
+    if (introStage !== 'center' || timersRef.current.length > 0) return;
+
+    timersRef.current = [
+      window.setTimeout(() => setIntroStage('glide'), 460),
+      window.setTimeout(() => setIntroStage('done'), 1460),
+    ];
+  }, [introStage]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,14 +94,60 @@ const Navbar = ({ onJoinClick }) => {
     };
   }, [mobileOpen]);
 
+  const introActive = introStage !== 'done';
+
+  const floatingLogoStyle = (() => {
+    if (!logoTarget) return undefined;
+    if (introStage === 'center') {
+      return {
+        height: `${logoTarget.height}px`,
+        transform: `translate3d(50vw, 50vh, 0) translate(-50%, -50%) scale(${logoTarget.startScale})`,
+      };
+    }
+    return {
+      height: `${logoTarget.height}px`,
+      transform: `translate3d(${logoTarget.x}px, ${logoTarget.y}px, 0) translate(-50%, -50%) scale(1)`,
+    };
+  })();
+
   return (
     <>
-      <header className={`kfc-header ${isScrolled ? 'kfc-header--scrolled' : ''}`}>
-        <div className="kfc-container kfc-header__inner">
-          <Link to="/" className="kfc-brand-link" aria-label="KESARI FITNESS CLUB Home">
+      {introActive &&
+        introStage !== 'init' &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className={`kfc-intro-layer ${
+              introStage === 'glide' ? 'kfc-intro-layer--fading' : ''
+            }`}
+            aria-hidden="true"
+          >
+            <div className="kfc-intro-backdrop" />
             <img
               src={kesariLogo}
+              alt=""
+              width="2000"
+              height="661"
+              className={`kfc-logo kfc-intro-logo kfc-intro-logo--${introStage}`}
+              style={floatingLogoStyle}
+            />
+          </div>,
+          document.body
+        )}
+
+      <header className={`kfc-header ${isScrolled ? 'kfc-header--scrolled' : ''}`}>
+        <div className="kfc-container kfc-header__inner">
+          <Link
+            to="/"
+            className={`kfc-brand-link ${introActive ? 'kfc-brand-link--hidden' : ''}`}
+            aria-label="KESARI FITNESS CLUB Home"
+          >
+            <img
+              ref={brandLogoRef}
+              src={kesariLogo}
               alt="KESARI FITNESS CLUB Logo"
+              width="2000"
+              height="661"
               className="kfc-logo kfc-logo--header"
             />
           </Link>
@@ -73,7 +171,7 @@ const Navbar = ({ onJoinClick }) => {
             <Button
               variant="primary"
               size="sm"
-              onClick={() => onJoinClick('Quarterly')}
+              onClick={() => onJoinClick()}
               className="kfc-header__cta"
             >
               Join Now <ArrowUpRight size={16} />
@@ -124,7 +222,7 @@ const Navbar = ({ onJoinClick }) => {
               className="kfc-btn--full"
               onClick={() => {
                 setMobileOpen(false);
-                onJoinClick('Quarterly');
+                onJoinClick();
               }}
             >
               Join Now <ArrowUpRight size={18} />

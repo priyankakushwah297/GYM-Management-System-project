@@ -14,12 +14,12 @@ const HeroSection = ({ onJoinClick }) => {
         <img
           src={CLUB_IMAGES.heroBg}
           alt="KESARI FITNESS CLUB luxury training floor with black and orange interior and athletes training"
-          className="kfc-hero__img"
+          className="kfc-hero__img kfc-hero__img--home"
           loading="eager"
           fetchPriority="high"
           decoding="async"
         />
-        <div className="kfc-hero__overlay" />
+        <div className="kfc-hero__overlay kfc-hero__overlay--home" />
         <div className="kfc-hero__glow" />
       </div>
 
@@ -46,7 +46,7 @@ const HeroSection = ({ onJoinClick }) => {
             <Button
               variant="primary"
               size="lg"
-              onClick={() => onJoinClick('Quarterly')}
+              onClick={() => onJoinClick()}
             >
               Join Now <ArrowUpRight size={18} />
             </Button>

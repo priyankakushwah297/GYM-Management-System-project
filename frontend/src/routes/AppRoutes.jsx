@@ -16,13 +16,21 @@ const ScrollManager = () => {
   useEffect(() => {
     if (hash) {
       const targetId = hash.replace(/^#/, '');
-      const el = document.getElementById(targetId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
+      const scrollToTarget = () => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return true;
+        }
+        return false;
+      };
+      const rafId = window.requestAnimationFrame(() => {
+        scrollToTarget();
+      });
+      return () => window.cancelAnimationFrame(rafId);
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
+    return undefined;
   }, [pathname, hash]);
 
   return null;
@@ -30,12 +38,12 @@ const ScrollManager = () => {
 
 const AppShell = () => {
   const [joinModalOpen, setJoinModalOpen] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState('Quarterly');
+  const [selectedPlan, setSelectedPlan] = useState('');
   const { pathname } = useLocation();
   const showMethodCta = pathname !== '/membership';
 
-  const handleOpenJoin = (planName = 'Quarterly') => {
-    setSelectedPlan(planName);
+  const handleOpenJoin = (planName = '') => {
+    setSelectedPlan(typeof planName === 'string' ? planName : '');
     setJoinModalOpen(true);
   };
 

@@ -1,10 +1,23 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { CLUB_IMAGES } from '../../features/home/clubMedia';
 
 const KesariMethodCta = () => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  const handleBookConsultation = () => {
+    const enquiryEl = document.getElementById('enquiry');
+    if (pathname === '/contact' && enquiryEl) {
+      enquiryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.location.hash !== '#enquiry') {
+        navigate('/contact#enquiry', { replace: true });
+      }
+      return;
+    }
+    navigate('/contact#enquiry');
+  };
 
   return (
     <section className="kfc-method-cta" aria-label="Book a Consultation">
@@ -36,7 +49,7 @@ const KesariMethodCta = () => {
           <button
             type="button"
             className="kfc-join-banner__btn"
-            onClick={() => navigate('/contact#contact')}
+            onClick={handleBookConsultation}
           >
             BOOK A CONSULTATION <ArrowUpRight size={17} />
           </button>

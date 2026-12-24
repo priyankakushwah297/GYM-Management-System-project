@@ -109,7 +109,7 @@ const ContactSection = () => {
           </div>
 
           {/* Enquiry Form */}
-          <div className="kfc-form-panel">
+          <div id="enquiry" className="kfc-form-panel">
             <h3
               style={{
                 margin: '0 0 0.4rem',

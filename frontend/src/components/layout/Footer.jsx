@@ -116,7 +116,7 @@ const Footer = ({ onJoinClick }) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => onJoinClick('Quarterly')}
+                  onClick={() => onJoinClick()}
                   className="kfc-footer__cta-link"
                 >
                   Start Membership <ArrowUpRight size={14} />

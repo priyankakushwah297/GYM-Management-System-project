@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Check, ArrowUpRight } from 'lucide-react';
 import Button from '../../components/common/Button';
 import { MEMBERSHIP_PLANS } from '../../utils/constants';
 
 const MembershipSection = ({ onJoinClick }) => {
+  const [activePlanId, setActivePlanId] = useState(null);
+
   return (
     <section id="membership" className="kfc-section kfc-section--charcoal">
       <div className="kfc-container">
@@ -19,46 +21,51 @@ const MembershipSection = ({ onJoinClick }) => {
         </div>
 
         <div className="kfc-plans-grid">
-          {MEMBERSHIP_PLANS.map((plan) => (
-            <article
-              key={plan.id}
-              className={`kfc-plan-card ${
-                plan.recommended ? 'kfc-plan-card--featured' : ''
-              }`}
-            >
-              {plan.recommended && (
-                <span className="kfc-plan-card__badge">{plan.badge}</span>
-              )}
+          {MEMBERSHIP_PLANS.map((plan) => {
+            const isActive = activePlanId === plan.id;
 
-              <span className="kfc-plan-card__subtitle">{plan.subtitle}</span>
-              <h3 className="kfc-plan-card__name">{plan.name}</h3>
-
-              <div className="kfc-plan-card__price-row">
-                <span className="kfc-plan-card__price">{plan.price}</span>
-                <span className="kfc-plan-card__period">{plan.period}</span>
-              </div>
-
-              <p className="kfc-plan-card__desc">{plan.description}</p>
-
-              <ul className="kfc-plan-card__features">
-                {plan.features.map((feat) => (
-                  <li key={feat}>
-                    <Check size={17} className="kfc-plan-card__check" />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <Button
-                variant={plan.recommended ? 'primary' : 'outline'}
-                size="lg"
-                className="kfc-btn--full"
-                onClick={() => onJoinClick(plan.name)}
+            return (
+              <article
+                key={plan.id}
+                className={`kfc-plan-card ${
+                  isActive ? 'kfc-plan-card--active' : ''
+                }`}
+                onClick={() => setActivePlanId(plan.id)}
               >
-                Join Now <ArrowUpRight size={17} />
-              </Button>
-            </article>
-          ))}
+                <span className="kfc-plan-card__subtitle">{plan.subtitle}</span>
+                <h3 className="kfc-plan-card__name">{plan.name}</h3>
+
+                <div className="kfc-plan-card__price-row">
+                  <span className="kfc-plan-card__price">{plan.price}</span>
+                  <span className="kfc-plan-card__period">{plan.period}</span>
+                </div>
+
+                <p className="kfc-plan-card__desc">{plan.description}</p>
+
+                <ul className="kfc-plan-card__features">
+                  {plan.features.map((feat) => (
+                    <li key={feat}>
+                      <Check size={17} className="kfc-plan-card__check" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <Button
+                  variant={isActive ? 'primary' : 'outline'}
+                  size="lg"
+                  className="kfc-btn--full"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActivePlanId(plan.id);
+                    onJoinClick(plan.name);
+                  }}
+                >
+                  Join Now <ArrowUpRight size={17} />
+                </Button>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

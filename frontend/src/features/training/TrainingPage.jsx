@@ -212,7 +212,7 @@ const TrainingPage = ({ onJoinClick }) => {
                         <button
                           type="button"
                           className="kfc-training-card__cta"
-                          onClick={() => onJoinClick('Quarterly')}
+                          onClick={() => onJoinClick()}
                         >
                           Book Session <ArrowUpRight size={15} />
                         </button>
